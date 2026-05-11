@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Restaurant — Est. 1996</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600;1,700&family=Raleway:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black:   #000000;
+  --dark:    #0A0A0A;
+  --dark2:   #111111;
+  --dark3:   #1A1A1A;
+  --gold:    #B8922A;
+  --gold2:   #D4A843;
+  --white:   #FFFFFF;
+  --muted:   rgba(255,255,255,0.45);
+  --border:  rgba(184,146,42,0.2);
+  --rule:    rgba(255,255,255,0.08);
+  --serif:   'Cormorant Garamond', Georgia, serif;
+  --sans:    'Raleway', system-ui, sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--black);color:var(--white);overflow-x:hidden;font-weight:600}
+
+/* ── UTILITY ── */
+.label {
+  font-family:var(--sans);font-size:.65rem;font-weight:800;
+  letter-spacing:.35em;text-transform:uppercase;color:var(--gold);
+  display:block;margin-bottom:.75rem;
+}
+.title-display {
+  font-family:var(--serif);font-size:clamp(2.4rem,5vw,4rem);
+  font-weight:700;line-height:1.05;color:var(--white);
+}
+.title-display em{font-style:italic;color:var(--gold)}
+.rule {
+  display:flex;align-items:center;gap:1.25rem;margin:1.5rem 0;
+}
+.rule::before,.rule::after{content:'';flex:1;height:1px;background:var(--border)}
+.rule-diamond{color:var(--gold);font-size:.5rem;letter-spacing:.3em}
+.btn {
+  display:inline-block;font-family:var(--sans);font-size:.65rem;
+  font-weight:800;letter-spacing:.3em;text-transform:uppercase;
+  text-decoration:none;padding:.9rem 2.5rem;border:1px solid;
+  cursor:pointer;transition:all .3s;
+}
+.btn-gold{background:var(--gold);border-color:var(--gold);color:var(--black)}
+.btn-gold:hover{background:var(--gold2);border-color:var(--gold2)}
+.btn-ghost{background:transparent;border-color:rgba(255,255,255,0.3);color:var(--white)}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+.btn-ghost-gold{background:transparent;border-color:var(--gold);color:var(--gold)}
+.btn-ghost-gold:hover{background:var(--gold);color:var(--black)}
+
+/* ── TOPBAR ── */
+.topbar{
+  background:var(--dark2);border-bottom:1px solid var(--rule);
+  padding:.6rem 4rem;display:flex;justify-content:space-between;
+  align-items:center;gap:1rem;flex-wrap:wrap;
+}
+.topbar-info{display:flex;gap:2.5rem;align-items:center}
+.topbar-info a,.topbar-info span{
+  font-size:.65rem;font-weight:700;letter-spacing:.15em;
+  text-transform:uppercase;color:var(--muted);text-decoration:none;
+  transition:color .2s;
+}
+.topbar-info a:hover{color:var(--gold)}
+.topbar-socials{display:flex;gap:.5rem}
+.topbar-socials a{
+  width:30px;height:30px;border:1px solid var(--rule);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.6rem;font-weight:900;color:var(--muted);
+  text-decoration:none;letter-spacing:0;transition:all .2s;
+}
+.topbar-socials a:hover{border-color:var(--gold);color:var(--gold)}
+
+/* ── NAV ── */
+nav{
+  position:sticky;top:0;z-index:200;
+  background:rgba(0,0,0,0.96);
+  border-bottom:1px solid var(--rule);
+  padding:0 4rem;
+  display:flex;align-items:center;justify-content:space-between;gap:2rem;
+  backdrop-filter:blur(20px);
+}
+.nav-brand{
+  text-decoration:none;padding:1.25rem 0;
+  display:flex;flex-direction:column;align-items:center;
+}
+.nav-brand-name{
+  font-family:var(--serif);font-size:1.6rem;font-weight:700;
+  letter-spacing:.12em;color:var(--white);line-height:1;
+  text-transform:uppercase;
+}
+.nav-brand-sub{
+  font-size:.55rem;font-weight:700;letter-spacing:.45em;
+  text-transform:uppercase;color:var(--gold);margin-top:4px;
+}
+.nav-links{list-style:none;display:flex;align-items:center;gap:0}
+.nav-links a{
+  display:block;padding:1.6rem 1.1rem;font-size:.6rem;
+  font-weight:800;letter-spacing:.25em;text-transform:uppercase;
+  color:var(--muted);text-decoration:none;border-bottom:1px solid transparent;
+  transition:all .2s;
+}
+.nav-links a:hover{color:var(--white);border-bottom-color:var(--gold)}
+.nav-cta{
+  font-size:.6rem!important;font-weight:800!important;
+  background:var(--gold)!important;color:var(--black)!important;
+  padding:.55rem 1.4rem!important;border:1px solid var(--gold)!important;
+  letter-spacing:.25em!important;border-bottom-color:var(--gold)!important;
+}
+.nav-cta:hover{background:var(--gold2)!important;border-color:var(--gold2)!important;color:var(--black)!important}
+
+/* ── HERO ── */
+.hero{
+  position:relative;height:100vh;min-height:600px;
+  overflow:hidden;background:var(--black);
+}
+.slide{
+  position:absolute;inset:0;background-size:cover;
+  background-position:center;opacity:0;transition:opacity 1.6s ease;
+}
+.slide.active{opacity:1}
+.s1{background-image:linear-gradient(rgba(0,0,0,.6) 0%,rgba(0,0,0,.75) 100%),url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1800&q=85')}
+.s2{background-image:linear-gradient(rgba(0,0,0,.6) 0%,rgba(0,0,0,.7) 100%),url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1800&q=85')}
+.s3{background-image:linear-gradient(rgba(0,0,0,.55) 0%,rgba(0,0,0,.8) 100%),url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1800&q=85')}
+.s4{background-image:linear-gradient(rgba(0,0,0,.6) 0%,rgba(0,0,0,.75) 100%),url('https://images.unsplash.com/photo-1551218808-94e220e084d2?w=1800&q=85')}
+
+/* Gold grain overlay for texture */
+.hero::after{
+  content:'';position:absolute;inset:0;z-index:2;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  opacity:.4;mix-blend-mode:overlay;
+}
+
+.slide-text{
+  position:absolute;inset:0;z-index:3;
+  display:flex;flex-direction:column;
+  justify-content:center;align-items:center;text-align:center;
+  padding:2rem 4rem;
+  opacity:0;transform:translateY(20px);
+  transition:opacity 1.4s ease .4s,transform 1.4s ease .4s;
+}
+.slide-text.active{opacity:1;transform:translateY(0)}
+
+/* Gold top rule on hero text */
+.slide-text-inner{
+  border:1px solid rgba(184,146,42,.25);
+  padding:3rem 4rem;
+  position:relative;
+  max-width:800px;
+}
+.slide-text-inner::before,.slide-text-inner::after{
+  content:'';position:absolute;
+  width:40px;height:40px;border-color:var(--gold);border-style:solid;
+}
+.slide-text-inner::before{top:-1px;left:-1px;border-width:1px 0 0 1px}
+.slide-text-inner::after{bottom:-1px;right:-1px;border-width:0 1px 1px 0}
+
+.slide-eyebrow{
+  font-size:.6rem;font-weight:800;letter-spacing:.5em;
+  text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem;
+}
+.slide-text-inner h2{
+  font-family:var(--serif);font-size:clamp(2.4rem,6vw,5rem);
+  font-weight:700;color:var(--white);line-height:1.08;
+  margin-bottom:1.75rem;letter-spacing:.02em;
+}
+.slide-text-inner h2 em{font-style:italic;color:var(--gold)}
+.slide-ctas{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center}
+
+/* Slide controls */
+.dots{
+  position:absolute;bottom:2.5rem;left:50%;
+  transform:translateX(-50%);display:flex;gap:.5rem;z-index:10;
+}
+.dot{
+  width:30px;height:1px;background:rgba(255,255,255,.25);
+  border:none;cursor:pointer;transition:all .3s;padding:0;
+}
+.dot.active{background:var(--gold);width:60px}
+.sarrow{
+  position:absolute;top:50%;transform:translateY(-50%);z-index:10;
+  background:transparent;border:1px solid rgba(255,255,255,.15);
+  color:var(--white);width:52px;height:52px;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;font-size:.9rem;font-weight:900;
+  font-family:var(--sans);letter-spacing:.1em;
+  transition:all .25s;
+}
+.sarrow:hover{border-color:var(--gold);color:var(--gold)}
+.sarrow.prev{left:2.5rem}
+.sarrow.next{right:2.5rem}
+
+/* ── TICKER ── */
+.ticker-wrap{
+  background:var(--gold);padding:.7rem 0;overflow:hidden;
+}
+.ticker{
+  display:flex;gap:4rem;white-space:nowrap;
+  animation:tick 35s linear infinite;
+}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ticker-item{
+  font-size:.6rem;font-weight:900;letter-spacing:.3em;
+  text-transform:uppercase;color:var(--black);display:flex;align-items:center;gap:1rem;
+}
+.ticker-sep{color:rgba(0,0,0,.35);font-size:.4rem}
+
+/* ── ABOUT ── */
+.about{padding:8rem 4rem;background:var(--black)}
+.about-inner{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:6rem;align-items:center;max-width:1200px;margin:0 auto;
+}
+.about-media{position:relative}
+.about-img{
+  width:100%;aspect-ratio:3/4;object-fit:cover;
+  display:block;filter:brightness(.9) contrast(1.05);
+}
+.about-img-small{
+  position:absolute;bottom:-3rem;right:-3rem;
+  width:55%;aspect-ratio:1;object-fit:cover;
+  border:6px solid var(--black);
+  filter:brightness(.85) contrast(1.1);
+}
+.about-year{
+  position:absolute;top:2rem;left:-2rem;
+  background:var(--black);border:1px solid var(--gold);
+  padding:1.5rem;text-align:center;
+}
+.about-year .num{
+  font-family:var(--serif);font-size:3rem;font-weight:700;
+  color:var(--gold);line-height:1;display:block;
+}
+.about-year .lbl{
+  font-size:.55rem;font-weight:800;letter-spacing:.3em;
+  text-transform:uppercase;color:var(--muted);margin-top:.3rem;display:block;
+}
+.about-copy p{
+  font-size:.95rem;font-weight:400;color:rgba(255,255,255,.6);
+  line-height:1.9;margin-bottom:1.1rem;
+}
+.about-copy p strong{color:var(--white);font-weight:700}
+.about-attrs{
+  display:grid;grid-template-columns:1fr 1fr;gap:.75rem;
+  margin:2.5rem 0 3rem;
+}
+.attr{
+  border:1px solid var(--rule);padding:1rem 1.25rem;
+  font-size:.65rem;font-weight:800;letter-spacing:.2em;
+  text-transform:uppercase;color:rgba(255,255,255,.55);
+  border-left:2px solid var(--gold);
+}
+
+/* ── SPECIALS ── */
+.specials{padding:7rem 4rem;background:var(--dark)}
+.specials-inner{max-width:1200px;margin:0 auto}
+.specials-head{text-align:center;margin-bottom:4rem}
+.specials-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1px;
+  background:var(--rule);border:1px solid var(--rule);
+}
+.special{
+  background:var(--black);padding:2.5rem;
+  position:relative;overflow:hidden;transition:background .3s;
+}
+.special::before{
+  content:'';position:absolute;top:0;left:0;right:0;
+  height:2px;background:var(--gold);
+  transform:scaleX(0);transform-origin:left;transition:transform .4s;
+}
+.special:hover{background:var(--dark2)}
+.special:hover::before{transform:scaleX(1)}
+.special-day{
+  font-size:.6rem;font-weight:900;letter-spacing:.35em;
+  text-transform:uppercase;color:var(--gold);margin-bottom:.75rem;
+}
+.special h3{
+  font-family:var(--serif);font-size:1.6rem;font-weight:700;
+  color:var(--white);margin-bottom:.75rem;line-height:1.1;
+}
+.special p{
+  font-size:.83rem;font-weight:400;color:var(--muted);
+  line-height:1.7;margin-bottom:1rem;
+}
+.special-time{
+  font-size:.6rem;font-weight:800;letter-spacing:.2em;
+  text-transform:uppercase;color:rgba(184,146,42,.7);
+  border-top:1px solid var(--rule);padding-top:.75rem;
+  display:block;
+}
+
+/* ── LIVE MUSIC ── */
+.live{padding:7rem 4rem;background:var(--black);position:relative}
+.live-inner{max-width:1200px;margin:0 auto}
+.live-head{
+  display:grid;grid-template-columns:1fr auto;
+  align-items:end;gap:3rem;margin-bottom:4rem;
+}
+.live-head p{
+  font-size:.9rem;font-weight:400;color:var(--muted);
+  max-width:440px;line-height:1.8;margin-top:.75rem;
+}
+.live-head .title-display{color:var(--white)}
+.live-body{display:grid;grid-template-columns:1.85fr 1fr;gap:2.5rem;align-items:start}
+
+/* YouTube box */
+.yt-shell{position:relative}
+.live-indicator{
+  position:absolute;top:-12px;left:24px;z-index:10;
+  background:#CC0000;color:var(--white);
+  font-size:.55rem;font-weight:900;letter-spacing:.3em;
+  text-transform:uppercase;padding:.35rem 1rem;
+  display:none;align-items:center;gap:.5rem;
+}
+.live-indicator .pulse{
+  width:6px;height:6px;background:var(--white);border-radius:50%;
+  animation:blink 1.2s ease infinite;
+}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+
+.yt-box{
+  position:relative;width:100%;padding-top:56.25%;
+  background:#000;border:1px solid var(--border);
+}
+.yt-box iframe{position:absolute;inset:0;width:100%;height:100%;border:none}
+.yt-offline{
+  position:absolute;inset:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  background:var(--dark2);gap:1.25rem;padding:2.5rem;text-align:center;
+}
+.yt-offline-title{
+  font-family:var(--serif);font-size:1.4rem;font-weight:700;color:var(--white);
+}
+.yt-offline p{
+  font-size:.8rem;font-weight:400;color:var(--muted);
+  line-height:1.7;max-width:280px;
+}
+.yt-next{
+  border:1px solid var(--border);padding:.6rem 1.4rem;
+  font-size:.6rem;font-weight:800;letter-spacing:.25em;
+  text-transform:uppercase;color:var(--gold);
+}
+.yt-controls{
+  margin-top:1rem;display:flex;align-items:center;
+  gap:.75rem;font-size:.65rem;font-weight:700;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--muted);
+  flex-wrap:wrap;
+}
+.yt-btn{
+  background:transparent;border:1px solid var(--rule);
+  color:var(--muted);font-size:.6rem;font-weight:800;
+  letter-spacing:.2em;text-transform:uppercase;
+  padding:.45rem 1rem;cursor:pointer;transition:all .2s;
+  font-family:var(--sans);
+}
+.yt-btn:hover{border-color:var(--gold);color:var(--gold)}
+.yt-btn.on{background:#CC0000;border-color:#CC0000;color:var(--white)}
+
+/* Schedule */
+.schedule{display:flex;flex-direction:column;gap:.75rem}
+.sch-head{
+  font-size:.6rem;font-weight:900;letter-spacing:.35em;
+  text-transform:uppercase;color:var(--gold);
+  padding-bottom:.75rem;border-bottom:1px solid var(--rule);
+  margin-bottom:.5rem;
+}
+.sch-item{
+  border:1px solid var(--rule);border-left:2px solid var(--gold);
+  padding:1.25rem 1.5rem;transition:background .2s;
+}
+.sch-item:hover{background:var(--dark2)}
+.sch-item.now{border-left-color:#CC0000;background:rgba(204,0,0,.05)}
+.sch-day{
+  font-size:.55rem;font-weight:900;letter-spacing:.3em;
+  text-transform:uppercase;color:var(--gold);margin-bottom:.3rem;
+}
+.sch-item.now .sch-day{color:#DD4444}
+.sch-item h4{
+  font-family:var(--serif);font-size:1.05rem;font-weight:700;
+  color:var(--white);margin-bottom:.2rem;
+}
+.sch-time{
+  font-size:.7rem;font-weight:600;color:var(--muted);
+}
+.sch-genre{
+  display:inline-block;margin-top:.5rem;
+  font-size:.55rem;font-weight:900;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--gold);
+  border:1px solid var(--border);padding:.2rem .6rem;
+}
+.sch-item.now .sch-genre{color:#DD4444;border-color:rgba(204,0,0,.3)}
+.booking-box{
+  margin-top:1rem;border:1px solid var(--rule);
+  padding:1.5rem;text-align:center;
+}
+.booking-box p{
+  font-size:.78rem;font-weight:400;color:var(--muted);
+  margin-bottom:1rem;line-height:1.6;
+}
+
+/* ── MENU ── */
+.menu-sec{padding:7rem 4rem;background:var(--dark)}
+.menu-inner{max-width:1200px;margin:0 auto}
+.menu-head{text-align:center;margin-bottom:4rem}
+.menu-tabs{
+  display:flex;justify-content:center;gap:0;
+  border-bottom:1px solid var(--rule);margin-bottom:3rem;
+}
+.mtab{
+  font-size:.6rem;font-weight:800;letter-spacing:.25em;
+  text-transform:uppercase;color:var(--muted);
+  padding:.9rem 2rem;cursor:pointer;background:none;
+  border:none;border-bottom:1px solid transparent;
+  margin-bottom:-1px;transition:all .2s;font-family:var(--sans);
+}
+.mtab.active{color:var(--gold);border-bottom-color:var(--gold)}
+.mtab:hover:not(.active){color:var(--white)}
+.mpanel{display:none}
+.mpanel.active{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  gap:1px;background:var(--rule);border:1px solid var(--rule);
+}
+.mitem{
+  background:var(--dark);padding:2rem;
+  display:flex;gap:1.5rem;align-items:flex-start;transition:background .2s;
+}
+.mitem:hover{background:var(--dark2)}
+.mitem-img{
+  width:90px;height:90px;object-fit:cover;flex-shrink:0;
+  filter:brightness(.85) contrast(1.1);
+}
+.mitem-info h4{
+  font-family:var(--serif);font-size:1.15rem;font-weight:700;
+  color:var(--white);margin-bottom:.35rem;
+}
+.mitem-info p{
+  font-size:.8rem;font-weight:400;color:var(--muted);
+  line-height:1.6;margin-bottom:.6rem;
+}
+.mprice{
+  font-family:var(--serif);font-size:1.1rem;font-weight:700;color:var(--gold);
+}
+.mbadge{
+  font-size:.52rem;font-weight:900;letter-spacing:.15em;
+  text-transform:uppercase;padding:.2rem .55rem;margin-left:.5rem;
+  vertical-align:middle;
+}
+.bpop{background:var(--gold);color:var(--black)}
+.bnew{background:var(--dark3);color:var(--muted);border:1px solid var(--rule)}
+.mfooter{text-align:center;margin-top:3rem;display:flex;gap:1rem;justify-content:center}
+
+/* ── PARTIES ── */
+.parties{
+  display:grid;grid-template-columns:1fr 1fr;
+  background:var(--black);min-height:600px;
+}
+.parties-vis{
+  background-image:linear-gradient(90deg,transparent 50%,var(--black) 100%),
+    url('https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=900&q=85');
+  background-size:cover;background-position:center;
+}
+.parties-copy{
+  padding:6rem 4rem 6rem 3rem;
+  display:flex;flex-direction:column;justify-content:center;
+}
+.parties-copy .label{color:var(--gold)}
+.parties-copy .title-display{margin-bottom:1.5rem}
+.parties-copy p{
+  font-size:.9rem;font-weight:400;color:var(--muted);
+  line-height:1.85;margin-bottom:.75rem;
+}
+.parties-list{list-style:none;margin:1.75rem 0 2.75rem;display:flex;flex-direction:column;gap:.6rem}
+.parties-list li{
+  font-size:.78rem;font-weight:700;letter-spacing:.05em;
+  color:rgba(255,255,255,.65);display:flex;gap:.75rem;align-items:center;
+}
+.parties-list li::before{
+  content:'—';color:var(--gold);font-weight:900;font-size:.7rem;flex-shrink:0;
+}
+
+/* ── GALLERY ── */
+.gallery{padding:7rem 4rem;background:var(--dark)}
+.gallery-inner{max-width:1200px;margin:0 auto}
+.gallery-head{text-align:center;margin-bottom:3.5rem}
+.gallery-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  grid-template-rows:repeat(2,240px);
+  gap:4px;
+}
+.gcell{overflow:hidden;background:var(--dark3)}
+.gcell.tall{grid-row:span 2}
+.gcell img{
+  width:100%;height:100%;object-fit:cover;
+  display:block;transition:transform .6s ease;
+  filter:brightness(.75) contrast(1.1) saturate(.85);
+}
+.gcell:hover img{transform:scale(1.07);filter:brightness(.9) contrast(1.1) saturate(.9)}
+
+/* ── REVIEWS ── */
+.reviews{padding:7rem 4rem;background:var(--black)}
+.rev-inner{max-width:1200px;margin:0 auto}
+.rev-head{text-align:center;margin-bottom:4rem}
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.rev-card{
+  border:1px solid var(--rule);padding:2.5rem;
+  position:relative;transition:border-color .3s;
+}
+.rev-card:hover{border-color:var(--border)}
+.rev-card::before{
+  content:'\201C';
+  position:absolute;top:1.25rem;right:1.5rem;
+  font-family:var(--serif);font-size:6rem;
+  color:rgba(184,146,42,.08);line-height:1;
+}
+.rev-rating{
+  font-size:.6rem;font-weight:900;letter-spacing:.35em;
+  color:var(--gold);margin-bottom:1.25rem;
+}
+.rev-text{
+  font-size:.88rem;font-weight:400;font-style:italic;
+  color:rgba(255,255,255,.55);line-height:1.85;margin-bottom:1.75rem;
+  font-family:var(--serif);
+}
+.rev-author{display:flex;align-items:center;gap:.75rem}
+.rev-init{
+  width:42px;height:42px;border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-size:1.1rem;font-weight:700;
+  color:var(--gold);flex-shrink:0;
+}
+.rev-name{
+  font-size:.75rem;font-weight:800;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--white);margin-bottom:.2rem;
+}
+.rev-src{font-size:.6rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
+
+/* ── NEWSLETTER ── */
+.nsletter{background:var(--dark2);border-top:1px solid var(--rule);padding:5rem 4rem}
+.nsletter-inner{max-width:580px;margin:0 auto;text-align:center}
+.nsletter h2{
+  font-family:var(--serif);font-size:2.4rem;font-weight:700;
+  color:var(--white);margin-bottom:.75rem;
+}
+.nsletter p{
+  font-size:.85rem;font-weight:400;color:var(--muted);
+  margin-bottom:2rem;line-height:1.7;
+}
+.nsform{display:flex;gap:0;max-width:480px;margin:0 auto}
+.nsform input{
+  flex:1;padding:.9rem 1.5rem;font-size:.78rem;font-weight:600;
+  background:var(--dark3);border:1px solid var(--rule);
+  border-right:none;color:var(--white);outline:none;
+  font-family:var(--sans);letter-spacing:.05em;
+}
+.nsform input::placeholder{color:var(--muted)}
+.nsform input:focus{border-color:var(--border)}
+.nsform button{
+  padding:.9rem 1.75rem;background:var(--gold);
+  color:var(--black);font-family:var(--sans);font-size:.6rem;
+  font-weight:900;letter-spacing:.3em;text-transform:uppercase;
+  border:1px solid var(--gold);cursor:pointer;white-space:nowrap;transition:all .2s;
+}
+.nsform button:hover{background:var(--gold2);border-color:var(--gold2)}
+
+/* ── FOOTER ── */
+footer{background:var(--dark);border-top:2px solid var(--gold)}
+.footer-main{
+  padding:5rem 4rem;display:grid;
+  grid-template-columns:1.5fr 1fr 1fr 1fr;
+  gap:3rem;max-width:1200px;margin:0 auto;
+}
+.fbrand-name{
+  font-family:var(--serif);font-size:1.8rem;font-weight:700;
+  color:var(--white);letter-spacing:.08em;text-transform:uppercase;margin-bottom:.3rem;
+}
+.fbrand-sub{
+  font-size:.55rem;font-weight:800;letter-spacing:.45em;
+  text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem;display:block;
+}
+.fbrand p{
+  font-size:.83rem;font-weight:400;color:var(--muted);
+  line-height:1.8;margin-bottom:1.5rem;
+}
+.fsocials{display:flex;gap:.5rem}
+.fsocials a{
+  width:36px;height:36px;border:1px solid var(--rule);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--muted);font-size:.6rem;font-weight:900;
+  text-decoration:none;letter-spacing:0;transition:all .2s;
+}
+.fsocials a:hover{border-color:var(--gold);color:var(--gold)}
+.fcol h4{
+  font-size:.6rem;font-weight:900;letter-spacing:.35em;
+  text-transform:uppercase;color:var(--gold);
+  margin-bottom:1.25rem;padding-bottom:.75rem;border-bottom:1px solid var(--rule);
+}
+.fcol ul{list-style:none;display:flex;flex-direction:column;gap:.6rem}
+.fcol ul a{
+  font-size:.8rem;font-weight:600;letter-spacing:.05em;
+  color:var(--muted);text-decoration:none;transition:color .2s;
+}
+.fcol ul a:hover{color:var(--gold)}
+.fhours p{font-size:.82rem;font-weight:400;color:var(--muted);line-height:1.9}
+.fhours strong{color:rgba(255,255,255,.8);font-weight:700}
+.fcontact-row{
+  display:flex;align-items:flex-start;gap:.6rem;
+  margin-bottom:.85rem;font-size:.8rem;font-weight:600;color:var(--muted);
+}
+.fcontact-row a{color:var(--muted);text-decoration:none;transition:color .2s}
+.fcontact-row a:hover{color:var(--gold)}
+.fcontact-row .flabel{
+  font-size:.55rem;font-weight:900;letter-spacing:.25em;
+  text-transform:uppercase;color:var(--gold);
+  margin-top:2px;flex-shrink:0;min-width:36px;
+}
+.footer-bottom{
+  background:var(--black);border-top:1px solid var(--rule);
+  padding:1.25rem 4rem;display:flex;justify-content:space-between;
+  align-items:center;flex-wrap:wrap;gap:.75rem;
+}
+.footer-bottom span,.footer-bottom a{
+  font-size:.58rem;font-weight:700;letter-spacing:.2em;
+  text-transform:uppercase;color:rgba(255,255,255,.2);text-decoration:none;
+}
+.footer-bottom a:hover{color:var(--gold)}
+.footer-bottom-links{display:flex;gap:2rem}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){
+  .about-inner,.parties{grid-template-columns:1fr}
+  .parties-vis{display:none}
+  .parties-copy{padding:5rem 3rem}
+  .live-body{grid-template-columns:1fr}
+  .footer-main{grid-template-columns:1fr 1fr}
+  .rev-grid{grid-template-columns:1fr}
+  .specials-grid{grid-template-columns:1fr 1fr}
+  nav,footer,.footer-bottom,.topbar,.about,.specials,.live,.menu-sec,.gallery,.reviews,.parties-copy,.nsletter{padding-left:2rem;padding-right:2rem}
+}
+@media(max-width:640px){
+  .nav-links{display:none}
+  .about-img-small,.about-year{display:none}
+  .footer-main{grid-template-columns:1fr}
+  .gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .gcell.tall{grid-row:span 1}
+  .nsform{flex-direction:column}
+  .nsform input{border-right:1px solid var(--rule);border-bottom:none}
+  .mpanel.active{grid-template-columns:1fr}
+  .specials-grid{grid-template-columns:1fr}
+  .live-head{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="topbar-info">
+    <a href="tel:+13135550100">TEL. (313) 555-0100</a>
+    <a href="mailto:hello@yourrestaurant.com">hello@yourrestaurant.com</a>
+    <span>123 Main Street — Your City, MI 48000</span>
+  </div>
+  <div class="topbar-socials">
+    <a href="#" title="Facebook">FB</a>
+    <a href="#" title="Instagram">IG</a>
+    <a href="#" title="Yelp">YP</a>
+    <a href="#" title="YouTube">YT</a>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-brand">
+    <span class="nav-brand-name">Your Restaurant</span>
+    <span class="nav-brand-sub">Est. 1996 &nbsp;—&nbsp; Good Food &amp; Great Times</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#specials">Specials</a></li>
+    <li><a href="#live">Live Music</a></li>
+    <li><a href="#parties">Parties</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#" class="nav-cta">Order Online</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="slide s1 active"></div>
+  <div class="slide s2"></div>
+  <div class="slide s3"></div>
+  <div class="slide s4"></div>
+
+  <div class="slide-text active">
+    <div class="slide-text-inner">
+      <div class="slide-eyebrow">Family Friendly &nbsp;—&nbsp; Est. 1996</div>
+      <h2>Where Every Visit Feels<br>Like <em>Coming Home</em></h2>
+      <div class="slide-ctas">
+        <a href="#menu" class="btn btn-gold">View Our Menu</a>
+        <a href="#live" class="btn btn-ghost">Live Music Nights</a>
+      </div>
+    </div>
+  </div>
+  <div class="slide-text">
+    <div class="slide-text-inner">
+      <div class="slide-eyebrow">Sunday Funday</div>
+      <h2>Bloody Mary Bar &amp;<br><em>Bottomless Mimosas</em></h2>
+      <div class="slide-ctas">
+        <a href="#specials" class="btn btn-gold">See This Week's Specials</a>
+      </div>
+    </div>
+  </div>
+  <div class="slide-text">
+    <div class="slide-text-inner">
+      <div class="slide-eyebrow">Fan Favorites</div>
+      <h2>Famous Burgers, Deep Dish Pizza<br>&amp; <em>So Much More</em></h2>
+      <div class="slide-ctas">
+        <a href="#menu" class="btn btn-gold">Explore the Menu</a>
+        <a href="tel:+13135550100" class="btn btn-ghost">Call for Reservations</a>
+      </div>
+    </div>
+  </div>
+  <div class="slide-text">
+    <div class="slide-text-inner">
+      <div class="slide-eyebrow">Private Events</div>
+      <h2>Host Your Next<br><em>Unforgettable Gathering</em></h2>
+      <div class="slide-ctas">
+        <a href="#parties" class="btn btn-gold">Plan Your Party</a>
+      </div>
+    </div>
+  </div>
+
+  <button class="sarrow prev" onclick="changeSlide(-1)">&#8592;</button>
+  <button class="sarrow next" onclick="changeSlide(1)">&#8594;</button>
+  <div class="dots">
+    <button class="dot active" onclick="goTo(0)"></button>
+    <button class="dot" onclick="goTo(1)"></button>
+    <button class="dot" onclick="goTo(2)"></button>
+    <button class="dot" onclick="goTo(3)"></button>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker">
+    <div class="ticker-item"><strong>Monday</strong><span class="ticker-sep">—</span>50% Off All Pizzas</div>
+    <span class="ticker-sep">&#9670;</span>
+    <div class="ticker-item"><strong>Tuesday</strong><span class="ticker-sep">—</span>$5 Craft Drafts</div>
+    <span class="ticker-sep">&#9670;</span>
+    <div class="ticker-item"><strong>Wednesday</strong><span class="ticker-sep">—</span>Wing Night 50 Cents</div>
+    <span class="ticker-sep">&#9670;</span>
+    <div class="ticker-item"><strong>Thursday</strong><span class="ticker-sep">—</span>$10 Pasta Bowls</div>
+    <span class="ticker-sep">&#9670;</span>
+    <div class="ticker-item"><strong>Fri &amp; Sat</strong><span class="ticker-sep">—</span>Live Music 8 PM</div>
+    <span class="ticker-sep">&#9670;</span>
+    <div class="ticker-item"><strong>Sunday</strong><span class="ticker-sep">—</span>Brunch + Bottomless Mimosas</div>
+    <span class="ticker-sep">&#9670;</span>
+    <!-- duplicate -->
+    <div class="ticker-item"><strong>Monday</strong><span class="ticker-sep">—</span>50% Off All Pizzas</div>
+    <span class="ticker-sep">&#9670;</span>
+    <div class="ticker-item"><strong>Tuesday</strong><span class="ticker-sep">—</span>$5 Craft Drafts</div>
+    <span class="ticker-sep">&#9670;</span>
+    <div class="ticker-item"><strong>Wednesday</strong><span class="ticker-sep">—</span>Wing Night 50 Cents</div>
+    <span class="ticker-sep">&#9670;</span>
+    <div class="ticker-item"><strong>Thursday</strong><span class="ticker-sep">—</span>$10 Pasta Bowls</div>
+    <span class="ticker-sep">&#9670;</span>
+    <div class="ticker-item"><strong>Fri &amp; Sat</strong><span class="ticker-sep">—</span>Live Music 8 PM</div>
+    <span class="ticker-sep">&#9670;</span>
+    <div class="ticker-item"><strong>Sunday</strong><span class="ticker-sep">—</span>Brunch + Bottomless Mimosas</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-inner">
+    <div class="about-media">
+      <div class="about-year">
+        <span class="num">29</span>
+        <span class="lbl">Years Strong</span>
+      </div>
+      <img class="about-img" src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=700&q=85" alt="Interior">
+      <img class="about-img-small" src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400&q=85" alt="Signature Dish">
+    </div>
+    <div class="about-copy">
+      <span class="label">Our Story</span>
+      <h2 class="title-display">A Neighborhood Place<br>for <em>29 Years</em> and Counting</h2>
+      <div class="rule"><span class="rule-diamond">&#9670; &#9670; &#9670;</span></div>
+      <p>Welcome to <strong>Your Restaurant</strong> — a great place for food, drinks, and real good times with a warm, <strong>Up North lodge atmosphere</strong> right in the heart of the community.</p>
+      <p>Our full-service menu features our <strong>legendary house burgers</strong> alongside fresh daily specials, craft cocktails, deep-dish pizza, and more. Whether you are catching the game on the big screens or settling in for Sunday brunch — this is your spot.</p>
+      <div class="about-attrs">
+        <div class="attr">Family Friendly</div>
+        <div class="attr">Full Bar Service</div>
+        <div class="attr">Daily Specials</div>
+        <div class="attr">Live Music</div>
+        <div class="attr">Private Parties</div>
+        <div class="attr">Online Ordering</div>
+      </div>
+      <a href="#menu" class="btn btn-gold">See Our Full Menu</a>&nbsp;&nbsp;
+      <a href="#contact" class="btn btn-ghost-gold">Our Story</a>
+    </div>
+  </div>
+</section>
+
+<!-- SPECIALS -->
+<section class="specials" id="specials">
+  <div class="specials-inner">
+    <div class="specials-head">
+      <span class="label">Daily Deals</span>
+      <h2 class="title-display">Weekly Specials</h2>
+      <div class="rule"><span class="rule-diamond">&#9670; &#9670; &#9670;</span></div>
+    </div>
+    <div class="specials-grid">
+      <div class="special">
+        <div class="special-day">Monday</div>
+        <h3>Pizza Madness</h3>
+        <p>50% off all pizzas, dine in only. Deep dish to thin crust your way — every Monday.</p>
+        <span class="special-time">11:30 AM — Close</span>
+      </div>
+      <div class="special">
+        <div class="special-day">Tuesday</div>
+        <h3>$5 Draft Night</h3>
+        <p>All domestic and craft drafts just five dollars. 24 taps, Michigan-first tap list.</p>
+        <span class="special-time">All Day</span>
+      </div>
+      <div class="special">
+        <div class="special-day">Wednesday</div>
+        <h3>Wing Night</h3>
+        <p>50-cent bone-in wings in 8 flavors. Minimum order of 10. Pairs great with $4 domestics.</p>
+        <span class="special-time">4 PM — Close</span>
+      </div>
+      <div class="special">
+        <div class="special-day">Thursday</div>
+        <h3>Pasta Night</h3>
+        <p>$10 pasta bowls with garlic bread included. Chicken Alfredo, Marinara, or Baked Ziti.</p>
+        <span class="special-time">5 PM — Close</span>
+      </div>
+      <div class="special">
+        <div class="special-day">Friday &amp; Saturday</div>
+        <h3>Live Music</h3>
+        <p>Local bands take the stage every Friday and Saturday night. No cover charge. Stream it live.</p>
+        <span class="special-time">8 PM — Midnight</span>
+      </div>
+      <div class="special">
+        <div class="special-day">Sunday</div>
+        <h3>Sunday Funday</h3>
+        <p>Full brunch menu, Bloody Mary bar, and $18 bottomless mimosas. Family welcome until 4 PM.</p>
+        <span class="special-time">10 AM — 4 PM</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LIVE MUSIC -->
+<section class="live" id="live">
+  <div class="live-inner">
+    <div class="live-head">
+      <div>
+        <span class="label">Every Friday &amp; Saturday Night</span>
+        <h2 class="title-display">Live Music Nights</h2>
+        <p>Catch local talent live — blues, jazz, classic rock, country, and everything in between. Stream it right here when you cannot make it in person.</p>
+      </div>
+      <a href="#parties" class="btn btn-ghost-gold">Book a Music Night Party</a>
+    </div>
+    <div class="live-body">
+
+      <!-- YouTube Box -->
+      <div class="yt-shell">
+        <div class="live-indicator" id="liveBadge">
+          <span class="pulse"></span>Live Now
+        </div>
+        <div class="yt-box" id="ytContainer">
+          <div class="yt-offline" id="ytOffline">
+            <div class="yt-next">Next Show — Friday 8:00 PM</div>
+            <div class="yt-offline-title">Stream Starts Friday at 8 PM</div>
+            <p>We broadcast every Friday and Saturday night live on YouTube. Subscribe to our channel so you never miss a set.</p>
+          </div>
+          <!-- Replace YOUR_CHANNEL_ID with your real YouTube Channel ID -->
+          <iframe id="ytFrame" style="display:none" src="about:blank"
+            data-src="https://www.youtube.com/embed/live_stream?channel=YOUR_CHANNEL_ID&autoplay=1&rel=0&modestbranding=1"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen></iframe>
+        </div>
+        <div class="yt-controls">
+          <span>Demo Player:</span>
+          <button class="yt-btn" id="ytToggle" onclick="toggleLive()">Play Simulate Live Stream</button>
+          <span id="ytStatus">Stream Offline</span>
+        </div>
+      </div>
+
+      <!-- Schedule -->
+      <div class="schedule">
+        <div class="sch-head">Upcoming Shows</div>
+        <div class="sch-item now">
+          <div class="sch-day">Tonight — Friday</div>
+          <h4>The Blue Collar Band</h4>
+          <div class="sch-time">8:00 PM — 11:30 PM</div>
+          <span class="sch-genre">Classic Rock / Blues</span>
+        </div>
+        <div class="sch-item">
+          <div class="sch-day">Saturday</div>
+          <h4>The Riverside Duo</h4>
+          <div class="sch-time">8:00 PM — Midnight</div>
+          <span class="sch-genre">Acoustic / Country</span>
+        </div>
+        <div class="sch-item">
+          <div class="sch-day">Next Friday</div>
+          <h4>Motor City Jazz Quartet</h4>
+          <div class="sch-time">8:30 PM — 11:30 PM</div>
+          <span class="sch-genre">Jazz / Soul</span>
+        </div>
+        <div class="sch-item">
+          <div class="sch-day">Next Saturday</div>
+          <h4>Open Mic Night</h4>
+          <div class="sch-time">7:00 PM — Close</div>
+          <span class="sch-genre">All Genres Welcome</span>
+        </div>
+        <div class="booking-box">
+          <p>Want your band to play? We are always looking for great local talent to take the stage.</p>
+          <a href="mailto:bookings@yourrestaurant.com" class="btn btn-ghost-gold" style="font-size:.58rem;padding:.7rem 1.25rem">Submit a Booking Request</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu-sec" id="menu">
+  <div class="menu-inner">
+    <div class="menu-head">
+      <span class="label">What We're Serving</span>
+      <h2 class="title-display">Kitchen Favorites</h2>
+      <div class="rule"><span class="rule-diamond">&#9670; &#9670; &#9670;</span></div>
+    </div>
+    <div class="menu-tabs">
+      <button class="mtab active" onclick="mTab(this,'food')">Food</button>
+      <button class="mtab" onclick="mTab(this,'burgers')">Burgers</button>
+      <button class="mtab" onclick="mTab(this,'drinks')">Drinks</button>
+      <button class="mtab" onclick="mTab(this,'brunch')">Brunch</button>
+    </div>
+
+    <div class="mpanel active" id="panel-food">
+      <div class="mitem"><img class="mitem-img" src="https://images.unsplash.com/photo-1548340748-6d2b7d7da280?w=200&q=80" alt="Pizza"><div class="mitem-info"><h4>Deep Dish Pizza <span class="mbadge bpop">Fan Fav</span></h4><p>House-made dough, fresh mozzarella, chunky San Marzano tomato sauce. Build your own.</p><span class="mprice">$14 — $22</span></div></div>
+      <div class="mitem"><img class="mitem-img" src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=200&q=80" alt="Alfredo"><div class="mitem-info"><h4>Chicken Alfredo</h4><p>Grilled chicken, fresh pasta, generous house-made Alfredo sauce. Garlic bread included.</p><span class="mprice">$16</span></div></div>
+      <div class="mitem"><img class="mitem-img" src="https://images.unsplash.com/photo-1563379926898-05f4575a45d8?w=200&q=80" alt="Saganaki"><div class="mitem-info"><h4>Flaming Saganaki <span class="mbadge bpop">Fan Fav</span></h4><p>Kefalograviera cheese, pan-fried tableside and flambed with brandy. Served with pita.</p><span class="mprice">$12</span></div></div>
+      <div class="mitem"><img class="mitem-img" src="https://images.unsplash.com/photo-1543352634-a1c51d9f1fa7?w=200&q=80" alt="Dip"><div class="mitem-info"><h4>Spinach Artichoke Dip</h4><p>Garlicky, cheesy, with a crispy golden crust. Served warm with chips and fresh pita.</p><span class="mprice">$11</span></div></div>
+      <div class="mitem"><img class="mitem-img" src="https://images.unsplash.com/photo-1585703900468-13b7e76e8e85?w=200&q=80" alt="Pie"><div class="mitem-info"><h4>Shepherd's Pie</h4><p>Slow-braised beef and vegetables in a rich gravy, topped with a buttery mashed potato crust.</p><span class="mprice">$15</span></div></div>
+      <div class="mitem"><img class="mitem-img" src="https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?w=200&q=80" alt="Taco"><div class="mitem-info"><h4>Taco Salad</h4><p>Seasoned beef or grilled chicken, black beans, pico de gallo, cheddar in a crispy flour shell.</p><span class="mprice">$13</span></div></div>
+    </div>
+
+    <div class="mpanel" id="panel-burgers">
+      <div class="mitem"><img class="mitem-img" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=200&q=80" alt="House Burger"><div class="mitem-info"><h4>The House Burger <span class="mbadge bpop">Signature</span></h4><p>8 oz smash patty, American cheese, special sauce, shredded lettuce, tomato, pickles. Brioche bun.</p><span class="mprice">$14</span></div></div>
+      <div class="mitem"><img class="mitem-img" src="https://images.unsplash.com/photo-1553979459-d2229ba7433b?w=200&q=80" alt="Bacon Ranch"><div class="mitem-info"><h4>Smoky Bacon Ranch</h4><p>Thick-cut applewood bacon, pepper jack, ranch drizzle, caramelized onion, jalapeno slaw.</p><span class="mprice">$16</span></div></div>
+      <div class="mitem"><img class="mitem-img" src="https://images.unsplash.com/photo-1561758033-d89a9ad46330?w=200&q=80" alt="Mushroom Swiss"><div class="mitem-info"><h4>Wild Mushroom Swiss</h4><p>Sauteed cremini and shiitake mushrooms, Swiss cheese, garlic aioli, arugula. Pretzel bun.</p><span class="mprice">$15</span></div></div>
+      <div class="mitem"><img class="mitem-img" src="https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?w=200&q=80" alt="Garden"><div class="mitem-info"><h4>Garden Impossible <span class="mbadge bnew">New</span></h4><p>Impossible patty, vegan mayo, avocado, tomato, red onion, sprouts. Lettuce wrap or brioche.</p><span class="mprice">$15</span></div></div>
+    </div>
+
+    <div class="mpanel" id="panel-drinks">
+      <div class="mitem"><img class="mitem-img" src="https://images.unsplash.com/photo-1582106245687-cbb466a9f07f?w=200&q=80" alt="Bloody Mary"><div class="mitem-info"><h4>House Bloody Mary <span class="mbadge bpop">Sunday Fav</span></h4><p>Tito's vodka, house-spiced mix, celery, olive, pickle, pepperoncini. Full build-your-own bar on Sundays.</p><span class="mprice">$10</span></div></div>
+      <div class="mitem"><img class="mitem-img" src="https://images.unsplash.com/photo-1551538827-9c037cb4f32a?w=200&q=80" alt="Draft"><div class="mitem-info"><h4>24 Rotating Craft Drafts</h4><p>Michigan-first tap list rotating weekly. Ask your server what's pouring — always something new.</p><span class="mprice">$5 — $9</span></div></div>
+      <div class="mitem"><img class="mitem-img" src="https://images.unsplash.com/photo-1504751965957-4a1c3a0e3c1f?w=200&q=80" alt="Mimosa"><div class="mitem-info"><h4>Bottomless Mimosas <span class="mbadge bpop">Sunday Only</span></h4><p>Classic OJ, peach bellini, or strawberry lemonade. 90 minutes bottomless. Sundays 10 AM to 4 PM.</p><span class="mprice">$18</span></div></div>
+    </div>
+
+    <div class="mpanel" id="panel-brunch">
+      <div class="mitem"><img class="mitem-img" src="https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?w=200&q=80" alt="Benedict"><div class="mitem-info"><h4>Eggs Benedict</h4><p>Two poached eggs, Canadian bacon, English muffin, house hollandaise. Served with hash browns.</p><span class="mprice">$13</span></div></div>
+      <div class="mitem"><img class="mitem-img" src="https://images.unsplash.com/photo-1528207776546-365bb710ee93?w=200&q=80" alt="Pancakes"><div class="mitem-info"><h4>Buttermilk Stacks</h4><p>Three fluffy buttermilk pancakes with maple butter and warm syrup. Add bacon or sausage.</p><span class="mprice">$10</span></div></div>
+      <div class="mitem"><img class="mitem-img" src="https://images.unsplash.com/photo-1525351484163-7529414344d8?w=200&q=80" alt="Brunch Burger"><div class="mitem-info"><h4>Brunch Burger <span class="mbadge bnew">New</span></h4><p>House burger topped with a fried egg, sharp cheddar, applewood bacon, and maple-sriracha aioli.</p><span class="mprice">$16</span></div></div>
+    </div>
+
+    <div class="mfooter">
+      <a href="#" class="btn btn-gold">View Full Menu</a>
+      <a href="#" class="btn btn-ghost-gold">Order Online</a>
+    </div>
+  </div>
+</section>
+
+<!-- PARTIES -->
+<section class="parties" id="parties">
+  <div class="parties-vis"></div>
+  <div class="parties-copy">
+    <span class="label">Private Events</span>
+    <h2 class="title-display">Host Your Next<br><em>Unforgettable</em> Gathering</h2>
+    <p>Your Restaurant would be honored to make your next event one people talk about for years. From graduation parties to corporate dinners, milestone birthdays to holiday celebrations — we customize every detail to your vision.</p>
+    <ul class="parties-list">
+      <li>Private dining room for up to 80 guests</li>
+      <li>Custom bespoke menus and open bar packages</li>
+      <li>Dedicated event coordinator from start to finish</li>
+      <li>Live music and entertainment available</li>
+      <li>Full A/V setup for presentations and slideshows</li>
+      <li>Graduation, birthday, corporate, and holiday packages</li>
+    </ul>
+    <a href="mailto:events@yourrestaurant.com" class="btn btn-gold">Book Your Event</a>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="gallery-inner">
+    <div class="gallery-head">
+      <span class="label">Take a Look Around</span>
+      <h2 class="title-display">Inside Your Restaurant</h2>
+      <div class="rule"><span class="rule-diamond">&#9670; &#9670; &#9670;</span></div>
+    </div>
+    <div class="gallery-grid">
+      <div class="gcell tall"><img src="https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?w=600&q=80" alt="Bar"></div>
+      <div class="gcell"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=500&q=80" alt="Food"></div>
+      <div class="gcell"><img src="https://images.unsplash.com/photo-1578474846511-04ba529f0b88?w=500&q=80" alt="Cocktails"></div>
+      <div class="gcell"><img src="https://images.unsplash.com/photo-1415886179065-9de27f2bed34?w=500&q=80" alt="Music"></div>
+      <div class="gcell"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=500&q=80" alt="Dining"></div>
+      <div class="gcell"><img src="https://images.unsplash.com/photo-1550966871-3ed3cfd52eee?w=500&q=80" alt="Patio"></div>
+      <div class="gcell"><img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=500&q=80" alt="Drinks"></div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="rev-inner">
+    <div class="rev-head">
+      <span class="label">What People Are Saying</span>
+      <h2 class="title-display">Guest Reviews</h2>
+      <div class="rule"><span class="rule-diamond">&#9670; &#9670; &#9670;</span></div>
+    </div>
+    <div class="rev-grid">
+      <div class="rev-card">
+        <div class="rev-rating">YELP &nbsp;—&nbsp; 5 Stars</div>
+        <p class="rev-text">Always a fantastic stop. Their pizza is incredible, and the atmosphere? It is like walking into your living room — comfortable, warm, and full of good people. Staff makes you feel like a regular on your very first visit.</p>
+        <div class="rev-author"><div class="rev-init">D</div><div><div class="rev-name">Dwayne J.</div><div class="rev-src">Verified Guest</div></div></div>
+      </div>
+      <div class="rev-card">
+        <div class="rev-rating">YELP &nbsp;—&nbsp; 5 Stars</div>
+        <p class="rev-text">We came in for dinner with the kids and had the best time. The taco salad was incredible. I am going back just for that. Kids got warm cookies at the end of the meal. Love the atmosphere, love the people.</p>
+        <div class="rev-author"><div class="rev-init">S</div><div><div class="rev-name">Stella J.</div><div class="rev-src">Verified Guest</div></div></div>
+      </div>
+      <div class="rev-card">
+        <div class="rev-rating">YELP &nbsp;—&nbsp; 5 Stars</div>
+        <p class="rev-text">From the moment we walked in the service was top-notch. Immediately greeted and seated. Our server made my granddaughter's birthday dinner extra special. Food was excellent, portions were huge, prices fair.</p>
+        <div class="rev-author"><div class="rev-init">P</div><div><div class="rev-name">Pamela S.</div><div class="rev-src">Verified Guest</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="nsletter">
+  <div class="nsletter-inner">
+    <span class="label">Stay in the Loop</span>
+    <h2>Never Miss a Special</h2>
+    <p>Weekly specials, live music lineups, and exclusive offers delivered straight to your inbox. No spam, ever.</p>
+    <form class="nsform" onsubmit="return doSub(event)">
+      <input type="email" placeholder="your@email.com" required>
+      <button type="submit">Subscribe</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <div class="footer-main">
+    <div class="fbrand">
+      <div class="fbrand-name">Your Restaurant</div>
+      <span class="fbrand-sub">Est. 1996 &nbsp;—&nbsp; Good Food &amp; Great Times</span>
+      <p>A neighborhood place for great food, cold drinks, live music, and the kind of welcome that makes you want to stay a little longer. Proudly serving our community since 1996.</p>
+      <div class="fsocials">
+        <a href="#">FB</a>
+        <a href="#">IG</a>
+        <a href="#">YP</a>
+        <a href="#">YT</a>
+        <a href="#">TK</a>
+      </div>
+    </div>
+    <div class="fcol">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#menu">Food Menu</a></li>
+        <li><a href="#menu">Drink Menu</a></li>
+        <li><a href="#specials">Weekly Specials</a></li>
+        <li><a href="#live">Live Music</a></li>
+        <li><a href="#parties">Private Parties</a></li>
+        <li><a href="#">Gift Cards</a></li>
+        <li><a href="#">Employment</a></li>
+      </ul>
+    </div>
+    <div class="fcol fhours">
+      <h4>Hours</h4>
+      <p>
+        <strong>Monday — Saturday</strong><br>11:30 AM — Midnight<br><br>
+        <strong>Sunday</strong><br>10:00 AM — 11:00 PM<br><br>
+        <strong>Kitchen closes</strong><br>One hour before close
+      </p>
+    </div>
+    <div class="fcol">
+      <h4>Find Us</h4>
+      <div class="fcontact-row"><span class="flabel">Addr.</span><span>123 Main Street<br>Your City, MI 48000</span></div>
+      <div class="fcontact-row"><span class="flabel">Tel.</span><a href="tel:+13135550100">(313) 555-0100</a></div>
+      <div class="fcontact-row"><span class="flabel">Mail</span><a href="mailto:hello@yourrestaurant.com">hello@yourrestaurant.com</a></div>
+      <div class="fcontact-row"><span class="flabel">Book</span><a href="mailto:bookings@yourrestaurant.com">Band Booking Inquiries</a></div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Your Restaurant — All Rights Reserved</span>
+    <div class="footer-bottom-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Accessibility</a>
+      <a href="#">Sitemap</a>
+    </div>
+    <span>Proudly Serving Our Community Since 1996</span>
+  </div>
+</footer>
+
+<script>
+/* SLIDESHOW */
+let cur=0;
+const sls=document.querySelectorAll('.slide');
+const txts=document.querySelectorAll('.slide-text');
+const dts=document.querySelectorAll('.dot');
+let tmr=setInterval(()=>changeSlide(1),7000);
+function goTo(n){
+  sls[cur].classList.remove('active');txts[cur].classList.remove('active');dts[cur].classList.remove('active');
+  cur=(n+sls.length)%sls.length;
+  sls[cur].classList.add('active');txts[cur].classList.add('active');dts[cur].classList.add('active');
+}
+function changeSlide(d){clearInterval(tmr);goTo(cur+d);tmr=setInterval(()=>changeSlide(1),7000)}
+
+/* MENU TABS */
+function mTab(btn,p){
+  document.querySelectorAll('.mtab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.mpanel').forEach(x=>x.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('panel-'+p).classList.add('active');
+}
+
+/* YOUTUBE LIVE */
+let live=false;
+function toggleLive(){
+  live=!live;
+  const off=document.getElementById('ytOffline');
+  const fr=document.getElementById('ytFrame');
+  const badge=document.getElementById('liveBadge');
+  const btn=document.getElementById('ytToggle');
+  const st=document.getElementById('ytStatus');
+  if(live){
+    fr.src=fr.dataset.src;off.style.display='none';fr.style.display='block';
+    badge.style.display='flex';btn.textContent='Stop Stream';
+    btn.classList.add('on');st.textContent='Stream is Live';st.style.color='#DD4444';
+  } else {
+    fr.src='about:blank';off.style.display='flex';fr.style.display='none';
+    badge.style.display='none';btn.textContent='Play Simulate Live Stream';
+    btn.classList.remove('on');st.textContent='Stream Offline';st.style.color='';
+  }
+}
+
+/* NEWSLETTER */
+function doSub(e){
+  e.preventDefault();
+  const b=e.target.querySelector('button');
+  b.textContent='Subscribed';b.style.background='#2B3D28';b.style.borderColor='#2B3D28';
+  setTimeout(()=>{b.textContent='Subscribe';b.style.background='';b.style.borderColor='';e.target.reset();},3000);
+  return false;
+}
+
+/* NAV SCROLL */
+window.addEventListener('scroll',()=>{
+  document.querySelector('nav').style.borderBottomColor=
+    window.scrollY>60?'rgba(184,146,42,0.3)':'rgba(255,255,255,0.08)';
+});
+</script>
+</body>
+</html>
